@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Neon | Linked File Allocation Simulator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">◈</span>
+            NEON<span>FS</span>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="#overview" class="nav-link active">⌂ Overview</a>
+            <a href="#simulator" class="nav-link">▦ Simulator</a>
+            <a href="#directory" class="nav-link">▤ File Directory</a>
+            <a href="#algorithm" class="nav-link">⌘ Algorithm Demo</a>
+            <a href="#about" class="nav-link">ⓘ About</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <p class="small-heading">STORAGE MANAGEMENT SYSTEM</p>
+                <h2>Linked File Allocation</h2>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                LIVE SYSTEM
+            </div>
+        </header>
+
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="small-heading">DASHBOARD</p>
+                    <h1>System Overview</h1>
+                    <p>Monitor your disk allocation in real time.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>TOTAL BLOCKS</p>
+                    <h2 id="totalBlocks">32</h2>
+                    <span>Disk Capacity</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>USED BLOCKS</p>
+                    <h2 id="usedBlocks">0</h2>
+                    <span>Allocated Storage</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>FREE BLOCKS</p>
+                    <h2 id="freeBlocks">32</h2>
+                    <span>Available Storage</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>UTILIZATION</p>
+                    <h2 id="utilization">0%</h2>
+                    <span>Disk Usage</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SIMULATOR -->
+        <section id="simulator" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="small-heading">INTERACTIVE STORAGE</p>
+                    <h1>Disk Simulator</h1>
+                    <p>Visualize linked file allocation.</p>
+                </div>
+            </div>
+
+            <div class="simulator-panel">
+
+                <h3>Disk Block Visualization</h3>
+
+                <div class="disk-grid" id="diskGrid"></div>
+
+                    <!-- JavaScript will generate 32 blocks here -->
+
+                </div>
+
+                <div class="legend">
+                    <span>🟣 Allocated</span>
+                    <span>⚪ Free</span>
+                    <span>🟢 Selected</span>
+                </div>
+
+            </div>
+
+
+            <!-- FILE CONTROLS -->
+            <div class="simulator-panel">
+
+                <h3>File Management</h3>
+
+                <div class="file-controls">
+
+                    <input type="text"
+                           id="fileName"
+                           placeholder="Enter file name">
+
+                    <input type="number"
+                           id="blockCount"
+                           placeholder="Required blocks"
+                           min="1"
+                           max="32">
+<button type="button" id="allocateBtn">
+    Allocate File
+</button>
+
+                </div>
+
+                <div class="file-controls">
+
+                    <input type="text"
+                           id="searchName"
+                           placeholder="Enter file name to search">
+
+                    <button id="searchBtn">
+                        Search File
+                    </button>
+
+                    <button id="deleteBtn">
+                        Delete File
+                    </button>
+
+                </div>
+
+                <p id="message" class="message">
+                    System ready. Waiting for command.
+                </p>
+
+            </div>
+
+
+            <!-- POINTER CHAIN -->
+            <div class="simulator-panel">
+
+                <h3>Linked Pointer Visualization</h3>
+
+                <div id="pointerChain" class="pointer-chain">
+                    <p>No file selected.</p>
+                </div>
+<div class="traversal-controls">
+    <h4>⚡ Linked List Animation</h4>
+
+    <div class="traversal-buttons">
+        <button id="playTraversal" type="button">▶ Play</button>
+        <button id="pauseTraversal" type="button">⏸ Pause</button>
+        <button id="nextTraversal" type="button">⏭ Next Step</button>
+        <button id="resetTraversal" type="button">↻ Reset</button>
+    </div>
+
+    <label for="traversalSpeed">Animation Speed</label>
+    <input
+        type="range"
+        id="traversalSpeed"
+        min="200"
+        max="2000"
+        value="800"
+        step="100"
+    >
+
+    <p id="traversalStatus">Ready to traverse linked list.</p>
+</div>
+            </div>
+
+        </section>
+
+
+        <!-- DIRECTORY -->
+        <section id="directory" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="small-heading">FILE MANAGEMENT</p>
+                    <h1>File Directory</h1>
+                    <p>View allocated files and their disk blocks.</p>
+                </div>
+            </div>
+
+            <div class="simulator-panel">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Starting Block</th>
+                            <th>Total Blocks</th>
+                            <th>Block Chain</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="directoryBody">
+                        <tr>
+                            <td colspan="4">No files allocated yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALGORITHM -->
+        <section id="algorithm" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="small-heading">LEARN THE PROCESS</p>
+                    <h1>Algorithm Demonstration</h1>
+                    <p>Understand linked allocation step by step.</p>
+                </div>
+            </div>
+
+            <div class="simulator-panel">
+
+                <div id="algorithmVisual">
+                    <p>Algorithm visualization will appear here.</p>
+                </div>
+
+                <div class="algorithm-controls">
+                    <button id="previousBtn">Previous</button>
+                    <button id="playBtn">Play</button>
+                    <button id="nextBtn">Next</button>
+                    <button id="resetBtn">Reset</button>
+                </div>
+
+                <div id="algorithmExplanation">
+                    Step 1: Initialize the disk.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section id="about" class="section">
+
+            <div class="simulator-panel">
+                <p class="small-heading">ABOUT THE PROJECT</p>
+
+                <h1>Linked File Allocation</h1>
+
+                <p>
+                    Linked file allocation is a file storage technique
+                    in which each file is stored as a linked list
+                    of disk blocks. Each block contains a pointer
+                    to the next block.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            NEON FS | LINKED FILE ALLOCATION SIMULATOR
+        </footer>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+</body>
+</html>
